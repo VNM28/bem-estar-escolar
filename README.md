@@ -194,4 +194,4 @@ Também há limitações reais, e elas estão registradas com honestidade em [do
 
 ## Autoria
 
-Vinícius do Nascimento Marinho, Ciência da Computaçãio, 2022200309.
+Vinícius do Nascimento Marinho, Ciência da Computaçãio, 2022200398.
