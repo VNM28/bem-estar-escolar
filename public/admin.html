@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administração | Bem-Estar Escolar</title>
+  <meta name="theme-color" content="#1B2A6B">
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <!-- Fontes do Google Fonts. Se não carregarem, o navegador usa as do sistema. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body class="pagina-painel">
+  <header class="topo">
+    <span class="marca"><img src="/img/logo.svg" alt="" width="32" height="32">Bem-Estar Escolar <span class="marca-tag">Administração</span></span>
+    <div class="topo-usuario">
+      <span id="nome-usuario"></span>
+      <button id="btn-sair" class="botao botao-secundario" type="button">Sair</button>
+    </div>
+  </header>
+
+  <nav class="abas" role="tablist" aria-label="Seções da administração">
+    <button class="aba" role="tab" id="aba-usuarios" data-aba="usuarios"
+            aria-controls="painel-usuarios" aria-selected="true" type="button">Usuários</button>
+    <button class="aba" role="tab" id="aba-turmas" data-aba="turmas"
+            aria-controls="painel-turmas" aria-selected="false" type="button">Turmas</button>
+    <button class="aba" role="tab" id="aba-disciplinas" data-aba="disciplinas"
+            aria-controls="painel-disciplinas" aria-selected="false" type="button">Disciplinas</button>
+    <button class="aba" role="tab" id="aba-consentimentos" data-aba="consentimentos"
+            aria-controls="painel-consentimentos" aria-selected="false" type="button">Consentimentos</button>
+  </nav>
+
+  <main class="conteudo conteudo-largo">
+    <p id="erro-geral" class="mensagem-erro" role="alert" hidden></p>
+
+    <!-- ===================== USUÁRIOS ===================== -->
+    <section id="painel-usuarios" role="tabpanel" aria-labelledby="aba-usuarios">
+      <p id="usr-mensagem" aria-live="polite" hidden></p>
+
+      <div class="cartao">
+        <h2>Novo usuário</h2>
+        <form id="form-usuario" novalidate>
+          <div class="linha-form">
+            <div class="campo">
+              <label for="usr-nome">Nome completo</label>
+              <input id="usr-nome" type="text" maxlength="100" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="usr-email">E-mail</label>
+              <input id="usr-email" type="email" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="usr-senha">Senha provisória</label>
+              <input id="usr-senha" type="password" autocomplete="new-password">
+            </div>
+            <div class="campo">
+              <label for="usr-perfil">Perfil</label>
+              <select id="usr-perfil">
+                <option value="aluno">Aluno</option>
+                <option value="orientador">Orientador(a)</option>
+                <option value="admin">Administrador(a)</option>
+              </select>
+            </div>
+            <div class="campo" id="usr-campo-turma">
+              <label for="usr-turma">Turma</label>
+              <select id="usr-turma"></select>
+            </div>
+            <div class="campo">
+              <button id="usr-botao" class="botao botao-largo" type="submit">Cadastrar</button>
+            </div>
+          </div>
+          <p class="dica-grafico">A senha deve ter pelo menos 6 caracteres. Se a pessoa esquecer, use "Redefinir senha" na lista abaixo.</p>
+        </form>
+      </div>
+
+      <div class="cartao">
+        <h2>Usuários cadastrados</h2>
+        <div class="filtros">
+          <div class="campo">
+            <label for="usr-filtro">Mostrar</label>
+            <select id="usr-filtro">
+              <option value="">Todos</option>
+              <option value="aluno">Alunos</option>
+              <option value="orientador">Orientadores</option>
+              <option value="admin">Administradores</option>
+            </select>
+          </div>
+        </div>
+        <div class="tabela-rolavel">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Nome</th>
+                <th scope="col">E-mail</th>
+                <th scope="col">Perfil</th>
+                <th scope="col">Turma</th>
+                <th scope="col"><span class="so-leitor">Ações</span></th>
+              </tr>
+            </thead>
+            <tbody id="usr-tabela"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TURMAS ===================== -->
+    <section id="painel-turmas" role="tabpanel" aria-labelledby="aba-turmas" hidden>
+      <p id="tur-mensagem" aria-live="polite" hidden></p>
+
+      <div class="cartao">
+        <h2>Nova turma</h2>
+        <form id="form-turma" novalidate>
+          <div class="linha-form">
+            <div class="campo">
+              <label for="tur-nome">Nome da turma</label>
+              <input id="tur-nome" type="text" maxlength="50" placeholder="Ex.: 9º D" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="tur-ano">Ano letivo</label>
+              <input id="tur-ano" type="number" min="2000" max="2100">
+            </div>
+            <div class="campo">
+              <button class="botao botao-largo" type="submit">Cadastrar</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="cartao">
+        <h2>Turmas cadastradas</h2>
+        <div class="tabela-rolavel">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Turma</th>
+                <th scope="col">Ano letivo</th>
+                <th scope="col">Alunos</th>
+              </tr>
+            </thead>
+            <tbody id="tur-tabela"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== DISCIPLINAS ===================== -->
+    <section id="painel-disciplinas" role="tabpanel" aria-labelledby="aba-disciplinas" hidden>
+      <p id="dis-mensagem" aria-live="polite" hidden></p>
+
+      <div class="cartao">
+        <h2>Nova disciplina</h2>
+        <form id="form-disciplina" novalidate>
+          <div class="linha-form">
+            <div class="campo">
+              <label for="dis-nome">Nome da disciplina</label>
+              <input id="dis-nome" type="text" maxlength="60" placeholder="Ex.: Geografia" autocomplete="off">
+            </div>
+            <div class="campo">
+              <button class="botao botao-largo" type="submit">Cadastrar</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="cartao">
+        <h2>Disciplinas cadastradas</h2>
+        <div class="tabela-rolavel">
+          <table>
+            <thead>
+              <tr><th scope="col">Disciplina</th></tr>
+            </thead>
+            <tbody id="dis-tabela"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONSENTIMENTOS ===================== -->
+    <section id="painel-consentimentos" role="tabpanel" aria-labelledby="aba-consentimentos" hidden>
+      <p id="cons-mensagem" aria-live="polite" hidden></p>
+
+      <div class="cartao">
+        <h2>Consentimentos pendentes</h2>
+        <p class="vazio">
+          Dados de saúde de menores só podem ser coletados com autorização do responsável (LGPD).
+          Depois de receber o termo assinado, registre o nome do responsável aqui. Enquanto isso não
+          for feito, o aluno não consegue responder ao check-in.
+        </p>
+        <p id="cons-vazio" class="vazio" hidden>Nenhum aluno com consentimento pendente.</p>
+        <div class="tabela-rolavel">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Aluno</th>
+                <th scope="col">Turma</th>
+                <th scope="col">Nome do responsável</th>
+                <th scope="col"><span class="so-leitor">Ação</span></th>
+              </tr>
+            </thead>
+            <tbody id="cons-tabela"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- A ORDEM importa: o último (admin.js) usa funções dos anteriores. -->
+  <script src="/js/api.js"></script>
+  <script src="/js/util.js"></script>
+  <script src="/js/admin-usuarios.js"></script>
+  <script src="/js/admin-cadastros.js"></script>
+  <script src="/js/admin-consentimentos.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

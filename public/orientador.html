@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel da orientação | Bem-Estar Escolar</title>
+  <meta name="theme-color" content="#1B2A6B">
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <!-- Fontes do Google Fonts. Se não carregarem, o navegador usa as do sistema. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body class="pagina-painel">
+  <header class="topo">
+    <span class="marca"><img src="/img/logo.svg" alt="" width="32" height="32">Bem-Estar Escolar</span>
+    <div class="topo-usuario">
+      <span id="nome-usuario"></span>
+      <button id="btn-sair" class="botao botao-secundario" type="button">Sair</button>
+    </div>
+  </header>
+
+  <!-- Abas: cada botão abre um dos painéis (<section>) mais abaixo -->
+  <nav class="abas" role="tablist" aria-label="Seções do painel">
+    <button class="aba" role="tab" id="aba-alertas" data-aba="alertas"
+            aria-controls="painel-alertas" aria-selected="true" type="button">
+      Alertas<span id="badge-alertas" class="badge" hidden></span>
+    </button>
+    <button class="aba" role="tab" id="aba-evolucao" data-aba="evolucao"
+            aria-controls="painel-evolucao" aria-selected="false" type="button">Evolução</button>
+    <button class="aba" role="tab" id="aba-correlacao" data-aba="correlacao"
+            aria-controls="painel-correlacao" aria-selected="false" type="button">Humor × notas</button>
+    <button class="aba" role="tab" id="aba-notas" data-aba="notas"
+            aria-controls="painel-notas" aria-selected="false" type="button">Notas</button>
+  </nav>
+
+  <main class="conteudo conteudo-largo">
+    <p id="erro-geral" class="mensagem-erro" role="alert" hidden></p>
+
+    <!-- ===================== ALERTAS ===================== -->
+    <section id="painel-alertas" role="tabpanel" aria-labelledby="aba-alertas">
+      <div class="cartao">
+        <h2>Alertas</h2>
+        <p class="vazio">
+          Os alertas apontam padrões que merecem atenção. São uma triagem, não um diagnóstico:
+          servem para a orientação conversar com o aluno e, se necessário, encaminhá-lo a um
+          profissional de saúde.
+        </p>
+
+        <div class="filtros">
+          <div class="campo">
+            <label for="alertas-status">Mostrar</label>
+            <select id="alertas-status">
+              <option value="pendente">Pendentes</option>
+              <option value="resolvido">Resolvidos</option>
+              <option value="todos">Todos</option>
+            </select>
+          </div>
+          <button id="btn-verificar" class="botao botao-secundario" type="button">Verificar agora</button>
+        </div>
+
+        <p id="alertas-mensagem" aria-live="polite" hidden></p>
+        <div id="lista-alertas"></div>
+      </div>
+    </section>
+
+    <!-- ===================== EVOLUÇÃO ===================== -->
+    <section id="painel-evolucao" role="tabpanel" aria-labelledby="aba-evolucao" hidden>
+      <div class="cartao">
+        <h2>Evolução do bem-estar</h2>
+
+        <div class="filtros">
+          <div class="campo">
+            <label for="evo-escopo">Ver</label>
+            <select id="evo-escopo">
+              <option value="escola">Escola inteira</option>
+              <option value="turma">Uma turma</option>
+              <option value="aluno">Um aluno</option>
+            </select>
+          </div>
+          <div class="campo" id="evo-campo-turma" hidden>
+            <label for="evo-turma">Turma</label>
+            <select id="evo-turma"></select>
+          </div>
+          <div class="campo" id="evo-campo-aluno" hidden>
+            <label for="evo-aluno">Aluno</label>
+            <select id="evo-aluno"></select>
+          </div>
+          <div class="campo">
+            <label for="evo-dias">Período</label>
+            <select id="evo-dias">
+              <option value="7">Últimos 7 dias</option>
+              <option value="14">Últimos 14 dias</option>
+              <option value="30" selected>Últimos 30 dias</option>
+              <option value="60">Últimos 60 dias</option>
+              <option value="90">Últimos 90 dias</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="evo-mensagem" aria-live="polite" hidden></p>
+
+        <div id="evo-conteudo" hidden>
+          <div id="evo-resumo" class="cartoes-resumo"></div>
+          <div class="grafico-caixa">
+            <canvas id="evo-grafico" role="img"
+                    aria-label="Gráfico de linhas com a evolução do humor e do bem-estar ao longo do tempo"></canvas>
+          </div>
+          <p class="dica-grafico">
+            Humor, sono e energia: quanto maior, melhor. Estresse: quanto maior, pior. O índice de
+            bem-estar combina os quatro (com o estresse invertido), então quanto maior, melhor.
+          </p>
+
+          <div id="evo-comentarios" hidden>
+            <h3>Comentários do aluno</h3>
+            <ul id="evo-lista-comentarios" class="lista-comentarios"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CORRELAÇÃO ===================== -->
+    <section id="painel-correlacao" role="tabpanel" aria-labelledby="aba-correlacao" hidden>
+      <div class="cartao">
+        <h2>Relação entre bem-estar e notas</h2>
+
+        <div class="filtros">
+          <div class="campo">
+            <label for="cor-escopo">Ver</label>
+            <select id="cor-escopo">
+              <option value="escola">Escola inteira</option>
+              <option value="turma">Uma turma</option>
+            </select>
+          </div>
+          <div class="campo" id="cor-campo-turma" hidden>
+            <label for="cor-turma">Turma</label>
+            <select id="cor-turma"></select>
+          </div>
+          <div class="campo">
+            <label for="cor-bimestre">Notas de</label>
+            <select id="cor-bimestre">
+              <option value="">Todos os bimestres</option>
+              <option value="1">1º bimestre</option>
+              <option value="2">2º bimestre</option>
+              <option value="3">3º bimestre</option>
+              <option value="4">4º bimestre</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="cor-dias">Check-ins dos</label>
+            <select id="cor-dias">
+              <option value="14">Últimos 14 dias</option>
+              <option value="30" selected>Últimos 30 dias</option>
+              <option value="60">Últimos 60 dias</option>
+              <option value="90">Últimos 90 dias</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="cor-mensagem" aria-live="polite" hidden></p>
+
+        <div id="cor-conteudo" hidden>
+          <div id="cor-resumo" class="cartoes-resumo"></div>
+          <div class="grafico-caixa">
+            <canvas id="cor-grafico" role="img"
+                    aria-label="Gráfico de dispersão: cada ponto é um aluno, com o bem-estar médio no eixo horizontal e a nota média no vertical"></canvas>
+          </div>
+          <p id="cor-interpretacao" class="interpretacao"></p>
+          <p id="cor-aviso" class="dica-grafico"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== NOTAS ===================== -->
+    <section id="painel-notas" role="tabpanel" aria-labelledby="aba-notas" hidden>
+      <div class="cartao">
+        <h2>Notas</h2>
+
+        <div class="campo">
+          <label for="notas-aluno">Aluno</label>
+          <select id="notas-aluno"></select>
+        </div>
+
+        <p id="notas-mensagem" aria-live="polite" hidden></p>
+
+        <div id="notas-conteudo" hidden>
+          <h3 id="notas-titulo"></h3>
+          <p id="notas-vazio" class="vazio" hidden>Este aluno ainda não tem notas lançadas.</p>
+
+          <div class="tabela-rolavel">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Disciplina</th>
+                  <th scope="col">Bimestre</th>
+                  <th scope="col">Nota</th>
+                  <th scope="col">Data</th>
+                  <th scope="col"><span class="so-leitor">Ações</span></th>
+                </tr>
+              </thead>
+              <tbody id="notas-tabela"></tbody>
+            </table>
+          </div>
+          <p id="notas-media" class="vazio"></p>
+
+          <form id="form-nota" novalidate>
+            <h3>Lançar nova nota</h3>
+            <div class="linha-form">
+              <div class="campo">
+                <label for="nota-disciplina">Disciplina</label>
+                <select id="nota-disciplina"></select>
+              </div>
+              <div class="campo">
+                <label for="nota-bimestre">Bimestre</label>
+                <select id="nota-bimestre">
+                  <option value="1">1º</option>
+                  <option value="2">2º</option>
+                  <option value="3">3º</option>
+                  <option value="4">4º</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="nota-valor">Nota (0 a 10)</label>
+                <input id="nota-valor" type="number" min="0" max="10" step="0.1" inputmode="decimal">
+              </div>
+              <div class="campo">
+                <button id="btn-nota" class="botao botao-largo" type="submit">Lançar nota</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Chart.js, carregado da internet (CDN). Se a conexão falhar, o painel avisa. -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+  <!-- Nossos scripts. A ORDEM importa: o último (orientador.js) usa funções dos anteriores. -->
+  <script src="/js/api.js"></script>
+  <script src="/js/util.js"></script>
+  <script src="/js/painel-alertas.js"></script>
+  <script src="/js/painel-evolucao.js"></script>
+  <script src="/js/painel-correlacao.js"></script>
+  <script src="/js/painel-notas.js"></script>
+  <script src="/js/orientador.js"></script>
+</body>
+</html>

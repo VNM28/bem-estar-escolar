@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meu check-in | Bem-Estar Escolar</title>
+  <meta name="theme-color" content="#1B2A6B">
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <!-- Fontes do Google Fonts. Se não carregarem, o navegador usa as do sistema. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body class="pagina-aluno">
+  <header class="topo">
+    <span class="marca"><img src="/img/logo.svg" alt="" width="32" height="32">Bem-Estar Escolar</span>
+    <button id="btn-sair" class="botao botao-secundario" type="button">Sair</button>
+  </header>
+
+  <main class="conteudo">
+    <h1 id="saudacao">Olá!</h1>
+
+    <p id="erro-geral" class="mensagem-erro" role="alert" hidden></p>
+
+    <!-- Os blocos abaixo começam escondidos (hidden). O aluno.js mostra
+         só o que fizer sentido para a situação do aluno. -->
+
+    <section id="aviso-consentimento" class="cartao aviso" hidden>
+      <h2>Falta uma autorização</h2>
+      <p>
+        Para usar o check-in, a escola precisa receber a autorização assinada pelo seu
+        responsável. Procure a orientação escolar para resolver isso.
+      </p>
+    </section>
+
+    <section id="aviso-ja-respondeu" class="cartao sucesso" hidden>
+      <h2>Tudo certo por hoje</h2>
+      <p id="texto-ja-respondeu"></p>
+    </section>
+
+    <form id="form-checkin" class="cartao" novalidate hidden>
+      <h2>Check-in de hoje</h2>
+      <div id="perguntas"></div>
+
+      <div class="campo">
+        <label for="comentario">Quer contar mais alguma coisa? (opcional)</label>
+        <textarea id="comentario" maxlength="500"></textarea>
+        <p class="dica"><span id="contador">0</span>/500</p>
+      </div>
+
+      <p id="erro-checkin" class="mensagem-erro" role="alert" hidden></p>
+
+      <button id="btn-enviar" class="botao botao-largo" type="submit">Enviar check-in</button>
+    </form>
+
+    <section id="secao-historico" class="cartao" hidden>
+      <h2>Meus últimos registros</h2>
+      <p id="historico-vazio" class="vazio" hidden>Você ainda não fez nenhum check-in.</p>
+      <div class="tabela-rolavel">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Data</th>
+              <th scope="col">Humor</th>
+              <th scope="col">Sono</th>
+              <th scope="col">Estresse</th>
+              <th scope="col">Energia</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-historico"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="rodape-ajuda">
+      Suas respostas são vistas apenas pela orientação escolar e servem para apoiar você, não
+      para avaliar ou punir. Este sistema não substitui o atendimento de um profissional. Se
+      você estiver passando por um momento muito difícil, converse com a orientação ou com um
+      adulto de confiança. O CVV atende 24 horas pelo telefone 188 (ligação gratuita).
+    </p>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/aluno.js"></script>
+</body>
+</html>

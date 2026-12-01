@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- Esta linha faz a página se ajustar à largura do celular -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar | Bem-Estar Escolar</title>
+  <meta name="theme-color" content="#1B2A6B">
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <!-- Fontes do Google Fonts. Se não carregarem, o navegador usa as do sistema. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body class="pagina-login">
+  <main class="capa">
+    <h1 class="capa-titulo">
+      <img src="/img/logo.svg" alt="" width="60" height="60">
+      Bem-Estar Escolar
+    </h1>
+    <p class="capa-sub">Um minuto por dia para contar como você está.</p>
+
+    <!-- A etiqueta de nome que fica na capa do caderno -->
+    <section class="etiqueta" aria-labelledby="titulo-entrar">
+      <p id="titulo-entrar" class="etiqueta-titulo">Entrar</p>
+
+      <form id="form-login" novalidate>
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="username" required>
+        </div>
+
+        <div class="campo">
+          <label for="senha">Senha</label>
+          <input id="senha" name="senha" type="password" autocomplete="current-password" required>
+        </div>
+
+        <!-- role="alert": leitores de tela leem a mensagem assim que ela aparece -->
+        <p id="erro-login" class="mensagem-erro" role="alert" hidden></p>
+
+        <button id="btn-entrar" class="botao botao-largo" type="submit">Entrar</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>

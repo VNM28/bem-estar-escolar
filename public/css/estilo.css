@@ -1,0 +1,1044 @@
+/* ============================================================
+   estilo.css - Identidade visual do Bem-Estar Escolar
+   ============================================================
+   CONCEITO: papelaria escolar. O sistema é usado dentro de uma escola,
+   então o visual vem do material que todo aluno conhece:
+
+     - Tela de login ........ capa de caderno, com a etiqueta de nome
+     - Tela do aluno ........ folha de caderno pautada, com margem vermelha
+     - Orientador e admin ... papel milimetrado (combina com gráficos),
+                              abas como divisórias de caderno e números
+                              de resumo como post-its
+
+   Cada página escolhe o seu clima por uma classe no <body>:
+     pagina-login | pagina-aluno | pagina-painel
+   ============================================================ */
+
+/* ---------- Cores, fontes e medidas em um lugar só ---------- */
+:root {
+  /* Tinta e papel */
+  --tinta: #1b2a6b;
+  --tinta-escura: #111c4d;
+  --tinta-viva: #2540b5;
+  --papel: #fdfeff;
+  --mesa: #dce9f5;
+  --pauta: #cfe3f5;
+  --borda: #c5d7e8;
+  --borda-forte: #9db3d6;
+
+  /* Cores de material escolar */
+  --margem: #e0566f;
+  --margem-texto: #b3263f;
+  --marca-texto: #ffe066;
+  --hortela: #7ed6b2;
+  --hortela-escura: #0f6b52;
+
+  /* Texto */
+  --texto: #22283a;
+  --texto-suave: #55607a;
+
+  /* Fontes: Bricolage Grotesque nos títulos, Atkinson Hyperlegible no texto
+     (esta foi desenhada para ser muito legível). Se não carregarem, o
+     navegador usa as fontes do sistema, e tudo continua funcionando. */
+  --fonte-titulo: 'Bricolage Grotesque', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+  --fonte-texto: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+
+  /* Distância entre as linhas da pauta do caderno */
+  --linha: 1.75rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte-texto);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--texto);
+  background: var(--papel);
+}
+
+/* O atributo "hidden" precisa vencer qualquer "display" definido abaixo */
+[hidden] {
+  display: none !important;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--tinta);
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.75rem, 5vw, 2.4rem);
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.4rem;
+}
+
+h3 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+/* Contorno visível para quem navega pelo teclado */
+:focus-visible {
+  outline: 3px solid var(--tinta-viva);
+  outline-offset: 3px;
+}
+
+/* ============================================================
+   BARRA DO TOPO (todas as telas, menos o login)
+   ============================================================ */
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 1rem;
+  color: #fff;
+  background: var(--tinta);
+  border-bottom: 4px solid var(--marca-texto);
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--fonte-titulo);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.marca img {
+  width: 32px;
+  height: 32px;
+}
+
+/* Etiqueta de "Administração" ao lado do nome do sistema */
+.marca-tag {
+  padding: 0.05rem 0.55rem;
+  font-family: var(--fonte-texto);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--tinta);
+  background: var(--marca-texto);
+  border-radius: 999px;
+}
+
+.topo-usuario {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  color: #d5ddfb;
+}
+
+.topo :focus-visible {
+  outline-color: #fff;
+}
+
+.topo .botao-secundario {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.topo .botao-secundario:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* ============================================================
+   BOTÕES
+   ============================================================ */
+.botao {
+  display: inline-block;
+  min-height: 44px; /* tamanho mínimo confortável para o toque no celular */
+  padding: 0.55rem 1.3rem;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  background: var(--tinta-viva);
+  border: 2px solid var(--tinta-escura);
+  border-radius: 10px;
+  box-shadow: 0 3px 0 var(--tinta-escura);
+}
+
+.botao:hover {
+  background: #1f36a0;
+}
+
+.botao:active {
+  box-shadow: 0 1px 0 var(--tinta-escura);
+  transform: translateY(2px);
+}
+
+.botao:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  box-shadow: none;
+}
+
+.botao-largo {
+  width: 100%;
+}
+
+.botao-secundario {
+  min-height: 40px;
+  padding: 0.35rem 0.95rem;
+  color: var(--tinta);
+  background: transparent;
+  border-color: var(--tinta);
+  box-shadow: none;
+}
+
+.botao-secundario:hover {
+  background: rgba(27, 42, 107, 0.08);
+}
+
+.botao-secundario:active {
+  transform: none;
+}
+
+.botao-pequeno {
+  min-height: 36px;
+  padding: 0.25rem 0.8rem;
+  font-size: 0.92rem;
+}
+
+.botao-pequeno + .botao-pequeno {
+  margin-left: 0.4rem;
+}
+
+/* ============================================================
+   FORMULÁRIOS
+   ============================================================ */
+.campo {
+  margin-bottom: 1rem;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+  color: var(--tinta);
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 2px solid var(--borda-forte);
+  border-radius: 8px;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  border-color: var(--tinta-viva);
+}
+
+/* Campos de uma linha e seletores com a mesma altura exata, para os rótulos alinharem */
+.campo input,
+.campo select {
+  height: 3rem;
+}
+
+.campo textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.dica {
+  margin: 0.25rem 0 0;
+  font-size: 0.88rem;
+  color: var(--texto-suave);
+  text-align: right;
+}
+
+/* ---------- Mensagens ---------- */
+.mensagem-erro,
+.mensagem-aviso,
+.mensagem-ok {
+  margin: 0 0 1rem;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.97rem;
+  line-height: 1.45;
+  border-left: 5px solid;
+  border-radius: 4px 10px 10px 4px;
+}
+
+.mensagem-erro {
+  color: #8e1b33;
+  background: #fde7eb;
+  border-left-color: var(--margem);
+}
+
+.mensagem-aviso {
+  color: #5e4900;
+  background: #fff3bf;
+  border-left-color: #e6b800;
+}
+
+.mensagem-ok {
+  color: #0b5a44;
+  background: #d9f5e9;
+  border-left-color: var(--hortela-escura);
+}
+
+/* ============================================================
+   TELA DE LOGIN: capa de caderno
+   ============================================================ */
+.pagina-login {
+  display: grid;
+  min-height: 100vh;
+  padding: 1.5rem 1rem;
+  place-items: center;
+  color: #fff;
+  background: var(--tinta) url('/img/capa.svg') center / cover no-repeat;
+}
+
+/* Em tela vertical (celular) usamos uma capa com os rabiscos em cima e embaixo */
+@media (max-width: 700px) {
+  .pagina-login {
+    background-image: url('/img/capa-celular.svg');
+  }
+}
+
+.capa {
+  width: 100%;
+  max-width: 420px;
+}
+
+.capa-titulo {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 0 0 0.6rem;
+  font-size: clamp(2rem, 7vw, 2.75rem);
+  line-height: 1.02;
+  color: #fff;
+}
+
+.capa-titulo img {
+  flex: none;
+  width: 60px;
+  height: 60px;
+}
+
+.capa-sub {
+  max-width: 30ch;
+  margin: 0 0 1.5rem;
+  font-size: 1.1rem;
+  color: #d5ddfb;
+}
+
+/* A etiqueta branca que fica na capa do caderno, onde se escreve o nome */
+.etiqueta {
+  position: relative;
+  padding: 1.35rem 1.6rem 1.5rem;
+  color: var(--texto);
+  background: var(--papel);
+  border-radius: 6px;
+  box-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.25),
+    0 22px 40px -18px rgba(0, 0, 0, 0.6);
+}
+
+/* Moldura fina dentro da etiqueta */
+.etiqueta::before {
+  position: absolute;
+  inset: 7px;
+  pointer-events: none;
+  content: '';
+  border: 2px solid var(--tinta);
+  border-radius: 3px;
+}
+
+.etiqueta-titulo {
+  margin: 0 0 1rem;
+  font-family: var(--fonte-titulo);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--tinta);
+}
+
+/* No login, os campos são linhas de escrever, como na etiqueta de verdade */
+.etiqueta .campo input {
+  padding: 0.55rem 0.5rem;
+  background: rgba(37, 64, 181, 0.06);
+  border: 0;
+  border-bottom: 2px solid var(--tinta);
+  border-radius: 3px 3px 0 0;
+}
+
+.etiqueta .campo input:focus {
+  background: #fff6c2; /* marca-texto leve no campo em uso */
+  border-bottom-width: 4px;
+}
+
+/* UM momento de movimento: a etiqueta "assenta" na capa ao abrir a página */
+@media (prefers-reduced-motion: no-preference) {
+  .etiqueta {
+    animation: etiqueta-assenta 0.7s ease-out both;
+  }
+
+  @keyframes etiqueta-assenta {
+    from {
+      opacity: 0;
+      transform: translateY(16px) rotate(-1.8deg);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* ============================================================
+   TELA DO ALUNO: folha de caderno sobre a mesa
+   ============================================================ */
+.pagina-aluno {
+  min-height: 100vh;
+  background: var(--mesa) url('/img/mesa.svg') center / cover fixed no-repeat;
+}
+
+.pagina-aluno .conteudo {
+  position: relative;
+  max-width: 700px;
+  min-height: calc(100vh - 3rem);
+  margin: 0 auto;
+  padding: var(--linha) 1rem calc(var(--linha) * 2) 2.9rem;
+  line-height: var(--linha);
+  background-color: var(--papel);
+  /* a pauta: uma linha fina a cada --linha */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--linha) - 1px),
+    var(--pauta) calc(var(--linha) - 1px),
+    var(--pauta) var(--linha)
+  );
+}
+
+/* A margem do caderno: duas linhas vermelhas verticais */
+.pagina-aluno .conteudo::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 2.1rem;
+  width: 4px;
+  content: '';
+  border-right: 1px solid var(--margem);
+  border-left: 1px solid var(--margem);
+}
+
+.pagina-aluno h1 {
+  margin: 0 0 var(--linha);
+  font-size: clamp(1.9rem, 6vw, 2.5rem);
+  line-height: calc(var(--linha) * 2);
+}
+
+/* Na folha, o conteúdo escreve direto no papel, sem caixas */
+.pagina-aluno .cartao {
+  padding: 0;
+  margin: 0 0 var(--linha);
+  background: transparent;
+  border: 0;
+}
+
+.pagina-aluno h2 {
+  margin: 0 0 var(--linha);
+  line-height: var(--linha);
+}
+
+.pagina-aluno p {
+  margin: 0 0 var(--linha);
+}
+
+/* Avisos viram post-its colados na folha */
+.pagina-aluno .cartao.aviso,
+.pagina-aluno .cartao.sucesso {
+  padding: 0.9rem 1.1rem 0.2rem;
+  line-height: 1.5;
+  color: var(--texto);
+  border-radius: 2px;
+  box-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.1),
+    0 12px 18px -12px rgba(0, 0, 0, 0.35);
+  transform: rotate(-0.6deg);
+}
+
+.pagina-aluno .cartao.aviso {
+  background: #fff1a0;
+}
+
+.pagina-aluno .cartao.sucesso {
+  background: #c9f2e1;
+}
+
+.pagina-aluno .cartao.aviso h2,
+.pagina-aluno .cartao.sucesso h2 {
+  margin-bottom: 0.4rem;
+  line-height: 1.2;
+}
+
+.pagina-aluno .cartao.aviso p,
+.pagina-aluno .cartao.sucesso p {
+  margin-bottom: 0.9rem;
+}
+
+.rodape-ajuda {
+  font-size: 0.92rem;
+  line-height: 1.4rem;
+  color: var(--texto-suave);
+}
+
+.pagina-aluno .rodape-ajuda {
+  margin-top: var(--linha);
+  line-height: var(--linha);
+}
+
+/* ---------- Perguntas do check-in ---------- */
+.pergunta {
+  padding: 0;
+  margin: 0 0 var(--linha);
+  border: 0;
+}
+
+.pergunta legend {
+  padding: 0;
+  margin-bottom: 0.6rem;
+  font-family: var(--fonte-titulo);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: var(--linha);
+  color: var(--tinta);
+}
+
+/* 5 botões lado a lado, dividindo o espaço igualmente */
+.escala {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.4rem;
+}
+
+.opcao {
+  position: relative;
+  cursor: pointer;
+}
+
+/* O botão de rádio de verdade fica escondido (mas continua acessível
+   pelo teclado e por leitores de tela); quem aparece é o ".opcao-corpo" */
+.opcao input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.opcao-corpo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  min-height: 68px;
+  padding: 0.4rem 0.1rem;
+  text-align: center;
+  background: #fff;
+  border: 2px solid var(--borda-forte);
+  border-radius: 12px 14px 12px 15px;
+}
+
+.opcao-simbolo {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.opcao-rotulo {
+  font-size: 0.7rem;
+  line-height: 1.1;
+  color: var(--texto-suave);
+}
+
+.opcao:hover .opcao-corpo {
+  border-color: var(--tinta-viva);
+}
+
+/* A resposta marcada ganha cor de marca-texto */
+.opcao input:checked + .opcao-corpo {
+  background: var(--marca-texto);
+  border-color: var(--tinta);
+  box-shadow: 0 3px 0 var(--tinta);
+  transform: rotate(-1.2deg) scale(1.04);
+}
+
+.opcao input:checked + .opcao-corpo .opcao-rotulo {
+  font-weight: 700;
+  color: var(--tinta);
+}
+
+.opcao input:focus-visible + .opcao-corpo {
+  outline: 3px solid var(--tinta-viva);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .opcao-corpo {
+    transition:
+      transform 0.12s ease-out,
+      background-color 0.12s;
+  }
+}
+
+/* ============================================================
+   TABELAS
+   ============================================================ */
+.tabela-rolavel {
+  overflow-x: auto; /* em telas estreitas, a tabela rola de lado em vez de estourar a página */
+}
+
+table {
+  width: 100%;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.55rem 0.45rem;
+  text-align: center;
+  border-bottom: 1px solid #dce7f2;
+}
+
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+
+th {
+  font-family: var(--fonte-titulo);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--tinta);
+  border-bottom: 2px solid var(--tinta);
+}
+
+td.comentario {
+  padding-top: 0;
+  font-style: italic;
+  color: var(--texto-suave);
+  text-align: left;
+}
+
+td.acao {
+  text-align: right;
+  white-space: nowrap;
+}
+
+td.vazio {
+  text-align: left;
+}
+
+.vazio {
+  color: var(--texto-suave);
+}
+
+/* Na folha do aluno, o histórico ganha um fundo claro para ler bem sobre a pauta */
+.pagina-aluno .tabela-rolavel {
+  padding: 0.25rem 0.5rem;
+  background: rgba(253, 254, 255, 0.92);
+  border-radius: 6px;
+}
+
+.pagina-aluno table {
+  line-height: 1.4;
+}
+
+/* Texto que só leitores de tela "enxergam" */
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip: rect(0 0 0 0);
+}
+
+/* ============================================================
+   ORIENTADOR E ADMIN: papel milimetrado
+   ============================================================ */
+.pagina-painel {
+  min-height: 100vh;
+  background: #f4f9fd url('/img/milimetrado.svg');
+}
+
+.conteudo {
+  max-width: 640px;
+  padding: 1.25rem 1rem 3rem;
+  margin: 0 auto;
+}
+
+.conteudo-largo {
+  max-width: 960px;
+}
+
+.pagina-painel .conteudo {
+  padding-top: 0;
+}
+
+/* ---------- Abas: divisórias de caderno ---------- */
+.abas {
+  display: flex;
+  gap: 0.35rem;
+  align-items: flex-end;
+  max-width: 960px;
+  padding: 1.1rem 1rem 0;
+  margin: 0 auto -2px; /* a divisória "entra" na borda da folha logo abaixo */
+  overflow-x: auto; /* no celular, as abas rolam de lado se não couberem */
+}
+
+.aba {
+  --aba: #d6e4ff;
+  --aba-forte: #5b82f0;
+
+  position: relative;
+  flex: none;
+  min-height: 42px;
+  padding: 0.45rem 1.15rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--tinta);
+  white-space: nowrap;
+  cursor: pointer;
+  background: var(--aba);
+  border: 2px solid var(--borda-forte);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+}
+
+/* Cada divisória tem a sua cor, como num caderno de verdade */
+.aba:nth-child(2) {
+  --aba: #cdf2e3;
+  --aba-forte: #2fae86;
+}
+
+.aba:nth-child(3) {
+  --aba: #fff1a8;
+  --aba-forte: #e6b800;
+}
+
+.aba:nth-child(4) {
+  --aba: #ffd6de;
+  --aba-forte: #e0566f;
+}
+
+.aba:not([aria-selected='true']):hover {
+  filter: brightness(0.96);
+}
+
+/* A aba aberta fica da cor do papel e se funde com a folha */
+.aba[aria-selected='true'] {
+  z-index: 2;
+  min-height: 46px;
+  background: var(--papel);
+  box-shadow: inset 0 6px 0 var(--aba-forte);
+}
+
+.aba[aria-selected='true']::after {
+  position: absolute;
+  right: 0;
+  bottom: -2px;
+  left: 0;
+  height: 4px;
+  content: '';
+  background: var(--papel);
+}
+
+/* Bolinha vermelha com o número de alertas pendentes */
+.badge {
+  display: inline-block;
+  min-width: 1.4rem;
+  padding: 0 0.4rem;
+  margin-left: 0.45rem;
+  font-size: 0.78rem;
+  line-height: 1.4rem;
+  color: #fff;
+  text-align: center;
+  background: var(--margem-texto);
+  border-radius: 999px;
+}
+
+/* ---------- Folhas (cartões do painel) ---------- */
+.pagina-painel .cartao {
+  padding: 1.4rem;
+  margin-bottom: 1.25rem;
+  background: var(--papel);
+  border: 2px solid var(--borda-forte);
+  border-radius: 0 14px 14px 14px;
+  box-shadow: 0 16px 30px -24px rgba(27, 42, 107, 0.55);
+}
+
+.pagina-painel .cartao.aviso {
+  background: #fff3bf;
+}
+
+/* ---------- Filtros ---------- */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+  margin-bottom: 1rem;
+}
+
+.filtros .campo {
+  flex: 1 1 150px;
+  min-width: 150px;
+  margin-bottom: 0;
+}
+
+/* ---------- Post-its de resumo ---------- */
+.cartoes-resumo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.resumo-item {
+  padding: 0.8rem 0.95rem 0.85rem;
+  background: #fff1a8;
+  border-radius: 3px 3px 3px 16px;
+  box-shadow: 0 3px 0 rgba(27, 42, 107, 0.16);
+}
+
+.resumo-item:nth-child(4n + 2) {
+  background: #cdf2e3;
+}
+
+.resumo-item:nth-child(4n + 3) {
+  background: #d6e4ff;
+}
+
+.resumo-item:nth-child(4n + 4) {
+  background: #ffd6de;
+}
+
+.resumo-valor {
+  display: block;
+  font-family: var(--fonte-titulo);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--tinta);
+}
+
+.resumo-rotulo {
+  font-size: 0.88rem;
+  color: #3b4560;
+}
+
+/* ---------- Gráficos ---------- */
+/* O Chart.js precisa de uma caixa com altura definida para desenhar o gráfico */
+.grafico-caixa {
+  position: relative;
+  height: 320px;
+}
+
+.dica-grafico {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+/* A interpretação aparece como um trecho marcado com marca-texto */
+.interpretacao {
+  padding-left: 0.85rem;
+  margin: 1.1rem 0 0;
+  border-left: 5px solid var(--marca-texto);
+}
+
+/* ---------- Alertas: tiras de papel com a margem do caderno ---------- */
+.alerta-item {
+  padding: 1rem 1rem 1rem 1.1rem;
+  margin-bottom: 0.8rem;
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-left: 6px double var(--margem);
+  border-radius: 4px 12px 12px 4px;
+}
+
+.alerta-item.resolvido {
+  border-left-color: var(--hortela-escura);
+  opacity: 0.85;
+}
+
+.alerta-cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+  font-family: var(--fonte-titulo);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+.alerta-meta {
+  display: flex;
+  gap: 0.9rem;
+  font-family: var(--fonte-texto);
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--texto-suave);
+}
+
+.alerta-item p {
+  margin: 0.4rem 0 0;
+}
+
+.alerta-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+/* ---------- Comentários e notas ---------- */
+.lista-comentarios {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.lista-comentarios li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--borda);
+}
+
+.lista-comentarios time {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.lista-comentarios p {
+  margin: 0.15rem 0 0;
+}
+
+.linha-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.linha-form .campo {
+  margin-bottom: 0;
+}
+
+.campo-nota,
+.campo-tabela {
+  padding: 0.3rem 0.5rem;
+  font: inherit;
+  background: #fff;
+  border: 2px solid var(--borda-forte);
+  border-radius: 6px;
+}
+
+.campo-nota {
+  width: 5rem;
+}
+
+.campo-tabela {
+  width: 100%;
+  min-width: 9rem;
+}
+
+td.acao .campo-tabela {
+  width: 9rem;
+  margin-right: 0.4rem;
+}
+
+/* ============================================================
+   TELAS MAIORES (tablet / computador)
+   ============================================================ */
+@media (min-width: 600px) {
+  .conteudo {
+    padding-top: 2rem;
+  }
+
+  .pagina-aluno .conteudo {
+    min-height: auto;
+    padding: var(--linha) 2rem calc(var(--linha) * 2) 4.2rem;
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 4px;
+    box-shadow:
+      0 1px 0 rgba(27, 42, 107, 0.2),
+      0 26px 50px -24px rgba(27, 42, 107, 0.55);
+  }
+
+  .pagina-aluno .conteudo::before {
+    left: 3.2rem;
+  }
+
+  .opcao-corpo {
+    min-height: 78px;
+  }
+
+  .opcao-rotulo {
+    font-size: 0.82rem;
+  }
+
+  .grafico-caixa {
+    height: 400px;
+  }
+}
+
+/* ============================================================
+   TELAS MUITO ESTREITAS (celulares pequenos)
+   ============================================================ */
+@media (max-width: 480px) {
+  /* A tabela do histórico precisa caber sem rolar de lado */
+  .pagina-aluno th,
+  .pagina-aluno td {
+    padding: 0.5rem 0.2rem;
+    font-size: 0.88rem;
+  }
+
+  .pagina-aluno .tabela-rolavel {
+    padding: 0.25rem;
+  }
+
+  /* No topo, o nome da pessoa sai para sobrar espaço (a tela do aluno já a cumprimenta) */
+  .topo-usuario > span {
+    display: none;
+  }
+
+  .marca {
+    font-size: 1.05rem;
+  }
+}
